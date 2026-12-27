@@ -1,0 +1,25 @@
+:root {
+  --ink: #241A29;
+  --muted: #665D6B;
+  --line: #D9D6DC;
+  --canvas: #F3F3F6;
+  --surface: #FFFFFF;
+  --primary: #5B2A5E;
+  --primary-dark: #3A1A3D;
+  --primary-soft: #F1E8F2;
+  --benar: #1B7A4B;
+  --benar-soft: #E1F3E8;
+  --mendekati: #865700;
+  --mendekati-soft: #FDEFC8;
+  --salah: #B52F2F;
+  --salah-soft: #FBE4E2;
+  --error: #58606B;
+  --error-soft: #E8EAED;
+  --accent: #F0B43C;
+  --border: #8F8794;
+  --subtle: #E6E3E9;
+  --nav-active: #6E3A71;
+  --nav-text: #D8C6DA;
+  --font-sans: 'Schibsted Grotesk', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}

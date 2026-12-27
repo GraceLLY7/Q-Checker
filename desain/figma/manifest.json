@@ -1,0 +1,9 @@
+{
+  "name": "Q-Checker Pendaftaran",
+  "id": "1498217304650912073",
+  "api": "1.0.0",
+  "main": "code.js",
+  "editorType": ["figma"],
+  "documentAccess": "dynamic-page",
+  "networkAccess": { "allowedDomains": ["none"] }
+}
