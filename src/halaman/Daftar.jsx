@@ -5,6 +5,7 @@ import logo from '../gambar/logo.svg'
 import ilustrasi from '../gambar/mahasiswa.svg?raw'
 import { Isian, Pesan } from '../komponen'
 import { sb } from '../supabase'
+import { pendaftaranTersamarkan } from '../akses'
 
 export default function Daftar() {
   const { peran } = useParams()
@@ -25,7 +26,7 @@ function FormDaftar({ dosen }) {
     if (sandi !== ulang) return setGalat('Kedua password belum sama.')
     setSibuk(true)
     try {
-      const { error } = await sb.auth.signUp({
+      const { data, error } = await sb.auth.signUp({
         email: email.trim().toLowerCase(), password: sandi,
         options: {
           emailRedirectTo: `${location.origin}/masuk`,
@@ -36,6 +37,10 @@ function FormDaftar({ dosen }) {
         setGalat(error.code === 'weak_password' ? 'Password terlalu lemah. Gunakan password yang lebih panjang.'
           : error.status === 429 ? 'Terlalu sering mencoba. Tunggu sebentar.'
           : 'Pendaftaran belum berhasil. Periksa data dan coba lagi.')
+      } else if (pendaftaranTersamarkan(data?.user)) {
+        setGalat('Pendaftaran tidak dapat dibuat dengan email ini. Jika sudah punya akun, silakan masuk atau gunakan Lupa password. Untuk akun baru, gunakan email lain.')
+      } else if (!data?.user) {
+        setGalat('Pendaftaran belum dapat dipastikan. Periksa email atau coba masuk.')
       } else setSelesai(true)
     } catch {
       setGalat('Tidak bisa terhubung ke server. Coba lagi.')

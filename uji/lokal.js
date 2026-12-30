@@ -1,7 +1,7 @@
 // PostgreSQL sementara yang meniru Supabase: role postgres bukan superuser, ada auth.users dan auth.uid().
 import EmbeddedPostgres from 'embedded-postgres'
 import pg from 'pg'
-import { readFile, mkdtemp, rm } from 'node:fs/promises'
+import { readdir, readFile, mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 
@@ -37,11 +37,15 @@ export async function mulai(port) {
     await db.stop()
     await rm(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 300 })
   }
-  const sql = await readFile(new URL('../supabase/migrations/0001_awal.sql', import.meta.url), 'utf8')
-  await postgres.query(sql).catch(async (e) => {
-    await berhenti()
-    throw new Error(`${e.message} (baris ${sql.slice(0, e.position ?? 0).split('\n').length}) ${e.where ?? ''}`)
-  })
+  const folder = new URL('../supabase/migrations/', import.meta.url)
+  const migrasi = (await readdir(folder)).filter((nama) => nama.endsWith('.sql')).sort()
+  for (const nama of migrasi) {
+    const sql = await readFile(new URL(nama, folder), 'utf8')
+    await postgres.query(sql).catch(async (e) => {
+      await berhenti()
+      throw new Error(`${nama}: ${e.message} (baris ${sql.slice(0, e.position ?? 0).split('\n').length}) ${e.where ?? ''}`)
+    })
+  }
 
   // Jalankan SQL sebagai pengguna API, seperti PostgREST. Melempar error Postgres apa adanya.
   async function sebagai(uid, sql, params = [], batas = '8s') {

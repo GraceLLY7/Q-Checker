@@ -3,28 +3,9 @@
 -- Dosen menambahkan akun student yang sudah ada ke kelas miliknya.
 begin;
 
--- Peran selalu ditentukan di server. Metadata role dari klien diabaikan.
--- Akun yang dibuat lewat Dashboard tanpa metadata tetap dapat dibuat
--- untuk keperluan administrasi.
-create or replace function app.buat_profil()
-returns trigger
-language plpgsql
-security definer
-set search_path = ''
-as $$
-begin
-  insert into public.profiles (id, email, full_name, nim, role)
-  values (
-    new.id,
-    lower(coalesce(new.email, '')),
-    trim(coalesce(new.raw_user_meta_data->>'full_name', '')),
-    nullif(trim(new.raw_user_meta_data->>'nim'), ''),
-    'student'
-  )
-  on conflict (id) do nothing;
-  return new;
-end;
-$$;
+-- app.buat_profil() tidak didefinisikan di sini. Definisi finalnya ada di
+-- 0003_pengajuan_dosen.sql (termasuk pengajuan dosen menjadi pending), sehingga
+-- menjalankan ulang 0002 tidak menimpa logika peran dari 0003.
 
 -- Hanya dosen pemilik kelas yang boleh menambahkan mahasiswa.
 -- Identitas dicari dari profil, sehingga nama dan NIM tidak ditimpa dosen.

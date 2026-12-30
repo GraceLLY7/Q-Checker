@@ -1,6 +1,6 @@
 import { StrictMode, useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { BrowserRouter, Navigate, Route, Routes, useNavigate } from 'react-router'
+import { BrowserRouter, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router'
 import '@fontsource/schibsted-grotesk/400.css'
 import '@fontsource/schibsted-grotesk/500.css'
 import '@fontsource/schibsted-grotesk/600.css'
@@ -12,6 +12,7 @@ import './gaya.css'
 import { Akun, Samping } from './rangka'
 import { hasil, sb, siap } from './supabase'
 import { Pesan } from './komponen'
+import { jenisAkses } from './akses'
 import Masuk from './halaman/Masuk'
 import Daftar from './halaman/Daftar'
 import Password from './halaman/Password'
@@ -30,7 +31,7 @@ import DetailKiriman from './halaman/dosen/DetailKiriman'
 
 function Aplikasi() {
   const [sesi, setSesi] = useState(), [profil, setProfil] = useState(), [galat, setGalat] = useState()
-  const pergi = useNavigate(), uid = sesi?.user.id
+  const pergi = useNavigate(), lokasi = useLocation(), uid = sesi?.user.id
   useEffect(() => {
     const { data } = sb.auth.onAuthStateChange((peristiwa, s) => {
       setSesi(s)
@@ -52,7 +53,16 @@ function Aplikasi() {
   </Routes>
   if (galat) return <main className="tengah"><Pesan>{galat}</Pesan><button className="tombol" onClick={() => sb.auth.signOut({ scope: 'local' })}>Keluar</button></main>
   if (profil?.id !== uid) return null
-  if (profil.role === 'pending') return <main className="tengah">
+  if (lokasi.pathname.startsWith('/daftar/')) return <main className="tengah">
+    <Pesan jenis="mendekati">Anda sudah masuk. Keluar terlebih dahulu untuk mendaftarkan akun lain.</Pesan>
+    <button className="tombol" onClick={() => sb.auth.signOut()}>Keluar untuk mendaftar</button>
+  </main>
+  const akses = jenisAkses(profil.role)
+  if (akses === 'ditolak') return <main className="tengah">
+    <Pesan>Peran akun belum dikenali. Hubungi administrator.</Pesan>
+    <button className="tombol" onClick={() => sb.auth.signOut()}>Keluar</button>
+  </main>
+  if (akses === 'menunggu') return <main className="tengah">
     <Pesan jenis="mendekati">Pendaftaran dosen Anda menunggu persetujuan administrator.</Pesan>
     <button className="tombol" onClick={() => sb.auth.signOut()}>Keluar</button>
   </main>
@@ -60,7 +70,7 @@ function Aplikasi() {
     <Akun.Provider value={{ profil }}>
       <Routes>
         <Route path="/password" element={<Password />} />
-        {profil.role === 'admin' ? (
+        {akses === 'dosen' ? (
           <Route element={<Samping />}>
             <Route index element={<Beranda />} />
             <Route path="/kelas" element={<DaftarKelas />} />
