@@ -5,7 +5,7 @@ Dibuat dengan React, Vite, dan Supabase.
 
 ## Pemasangan pertama
 
-1. **Pasang database.** Di Supabase SQL Editor jalankan berurutan `0001_awal.sql`, `0002_pendaftaran_mandiri.sql`, `0003_pengajuan_dosen.sql`, `0004_perbaikan_nilai.sql`, dan `0005_superadmin.sql` dari `supabase/migrations`. Jika sudah menjalankan migrasi sebelumnya, jalankan hanya yang belum dijalankan.
+1. **Pasang database.** Di Supabase SQL Editor jalankan berurutan `0001_awal.sql`, `0002_pendaftaran_mandiri.sql`, `0003_pengajuan_dosen.sql`, `0004_perbaikan_nilai.sql`, `0005_superadmin.sql`, dan `0006_kelola_dosen.sql` dari `supabase/migrations`. Jika sudah menjalankan migrasi sebelumnya, jalankan hanya yang belum dijalankan.
 2. **Aktifkan pendaftaran.** Di Authentication > Sign In / Providers aktifkan Allow new users to sign up dan Email. Aktifkan konfirmasi email. Atur Site URL ke `http://localhost:5173` dan Redirect URLs ke `http://localhost:5173/masuk` serta `http://localhost:5173/password`. Sesuaikan alamat saat hosting.
 3. **Siapkan superadmin.** Buat akun pertama melalui Authentication > Users, lalu jadikan administrator global melalui SQL Editor:
 
@@ -15,7 +15,7 @@ Dibuat dengan React, Vite, dan Supabase.
    where lower(email) = lower('admin@email.com');
    ```
 
-   Superadmin membuka menu **Persetujuan dosen** untuk menyetujui pengajuan dosen yang emailnya sudah terkonfirmasi. Untuk bootstrapping atau bila perlu, persetujuan juga masih dapat dilakukan lewat SQL berikut setelah mengganti email:
+   Superadmin membuka menu **Persetujuan dosen** untuk menyetujui pengajuan dosen yang emailnya sudah terkonfirmasi, lalu **Kelola dosen** untuk melihat dosen yang sudah memiliki akses, mencabut akses, atau memulihkannya. Untuk bootstrapping atau bila perlu, persetujuan juga masih dapat dilakukan lewat SQL berikut setelah mengganti email:
 
    ```sql
    update public.profiles p

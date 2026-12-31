@@ -57,6 +57,7 @@ const ICON = {
   'file-search': p('M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z', 'M14 2v5a1 1 0 0 0 1 1h5', 'M13.3 16.3 15 18') + circle(11.5, 14.5, 2.5),
   archive: rc(2, 3, 20, 5, 1) + p('M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8', 'M10 12h4'),
   'archive-restore': p('M12 13v8', 'M20 8v11a2 2 0 0 1-2 2h-2', 'M4 8v11a2 2 0 0 0 2 2h2', 'm9 16 3-3 3 3') + rc(2, 3, 20, 5, 1),
+  presentation: p('M2 3h20', 'M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3', 'm7 21 5-5 5 5'),
 };
 const STATUS = { benar: ['Benar', 'circle-check'], mendekati: ['Mendekati', 'contrast'], salah: ['Salah', 'circle-x'], error: ['Error', 'ban'] };
 
@@ -142,7 +143,7 @@ const menuSamping = (active, items, nama) => G('menu samping', R(0, 0, 224, 900,
     return G('menu/' + l, (on ? R(12, y, 200, 40, C.navActive, 6) : '') + I(ic, 24, y + 11, 18, c) + T(54, y + 25, l, { w: on ? 700 : 500, c }));
   }).join('') + I('user', 24, 850, 18, C.navText) + T(54, 864, nama, { c: '#FFFFFF' }) + I('log-out', 182, 850, 18, C.navText));
 const side = active => menuSamping(active, [['Beranda', 'layout-dashboard'], ['Kelas', 'users'], ['Tugas', 'clipboard-list'], ['Dataset', 'database'], ['Rekap nilai', 'table']], 'Dr. Hendra');
-const sideAdmin = active => menuSamping(active, [['Beranda', 'layout-dashboard'], ['Persetujuan dosen', 'user-check'], ['Kelas & mahasiswa', 'school'], ['Audit soal', 'file-search']], 'Gabriel Siregar');
+const sideAdmin = active => menuSamping(active, [['Beranda', 'layout-dashboard'], ['Persetujuan dosen', 'user-check'], ['Kelola dosen', 'presentation'], ['Kelas & mahasiswa', 'school'], ['Audit soal', 'file-search']], 'Gabriel Siregar');
 
 /* ---------- Data contoh (fiktif) ---------- */
 const KUNCI = [['Ani', '120000'], ['Budi', '75000'], ['Citra', '210000'], ['Dewi', '0'], ['Eko', '54000']];
@@ -323,8 +324,8 @@ const titleAdmin = (x, y, t, sub) => labelPeran(x, y - 28) + T(x, y, t, { s: 28,
 const duaBaris = (a, b) => ({ svg: (x, y) => T(x, y - 2, a, { w: 600 }) + T(x, y + 15, b, { s: 13, c: C.muted }) });
 const aksiLink = (label) => ({ svg: (x, y) => T(x, y + 5, label, { w: 600, c: C.primary }) + I('chevron-right', x + label.length * 7.4 + 4, y - 9, 18, C.primary) });
 const badgeEmail = (on) => ({ svg: (x, y) => pil(x, y - 13, on ? 'Terkonfirmasi' : 'Belum', on ? 'circle-check' : 'clock', on ? C.benar : C.error, on ? C.benarSoft : C.errorSoft) });
-const kartuStat = (x, y, label, ic, nilai, catatan) => G('statistik/' + [].concat(label).join(' '),
-  panel(x, y, 176, 132) + [].concat(label).map((l, i) => T(x + 16, y + 24 + i * 16, l, { s: 13, w: 600, c: C.muted })).join('') + R(x + 126, y + 14, 34, 34, C.primarySoft, 8) + I(ic, x + 134, y + 22, 18, C.primary) +
+const kartuStat = (x, y, label, ic, nilai, catatan, w = 176) => G('statistik/' + [].concat(label).join(' '),
+  panel(x, y, w, 132) + [].concat(label).map((l, i) => T(x + 16, y + 24 + i * 16, l, { s: 13, w: 600, c: C.muted })).join('') + R(x + w - 50, y + 14, 34, 34, C.primarySoft, 8) + I(ic, x + w - 42, y + 22, 18, C.primary) +
   T(x + 16, y + 86, nilai, { s: 28, w: 700 }) + T(x + 16, y + 108, catatan, { s: 12, c: C.muted }));
 
 const dashAdmin = svg(1440, 900, 'Dashboard superadmin', sideAdmin('Beranda') + titleAdmin(264, 86, 'Beranda', 'Pantau dosen, mahasiswa, kelas, dan kualitas soal dari satu tempat.') +
@@ -371,6 +372,17 @@ const kelasDetailAdmin = svg(1440, 900, 'Detail kelas superadmin', sideAdmin('Ke
       ['Yoga Saputra', '202400005', 'yoga@email.com', { svg: (x, y) => btn(x, y - 17, 84, 'Tambah', 'primary') }],
     ], { rh: 52 }) +
     btn(1216, 748, 108, 'Selesai', 'primary')));
+
+const kelolaDosenAdmin = svg(1440, 940, 'Kelola dosen superadmin', sideAdmin('Kelola dosen') + titleAdmin(264, 86, 'Kelola Dosen', 'Lihat dosen yang sudah memiliki akses, lalu cabut atau pulihkan aksesnya.') +
+  kartuStat(264, 150, 'Dosen aktif', 'presentation', '2', 'Memiliki akses halaman dosen', 560) + kartuStat(840, 150, 'Akses dicabut', 'ban', '1', 'Tidak dapat membuka halaman dosen', 560) +
+  field(264, 318, 360, 'Cari dosen', 'Nama atau email', { icon: 'search', ph: true }) + field(640, 318, 220, 'Status', 'Semua status', { icon: 'chevron-down' }) +
+  table(264, 396, [['Nama', 190], ['Email', 230], ['Status', 120], ['Kelas', 70, 'r'], ['Mahasiswa', 90, 'r'], ['Tugas', 70, 'r'], ['Terakhir masuk', 180], ['Tindakan', 186]], [
+    ['Dr. Hendra', 'hendra@email.com', { svg: (x, y) => pil(x, y - 13, 'Aktif', 'circle-check', C.benar, C.benarSoft) }, '3', '24', '5', 'Hari ini, 09.12', { svg: (x, y) => btn(x, y - 20, 136, 'Cabut akses', 'danger', 'ban') }],
+    ['Dr. Sinta', 'sinta@email.com', { svg: (x, y) => pil(x, y - 13, 'Aktif', 'circle-check', C.benar, C.benarSoft) }, '2', '18', '4', 'Kemarin, 16.40', { svg: (x, y) => btn(x, y - 20, 136, 'Cabut akses', 'danger', 'ban') }],
+    ['Budi Santoso', 'budi@email.com', { svg: (x, y) => pil(x, y - 13, 'Dicabut', 'ban', C.salah, C.salahSoft) }, '0', '0', '0', '29 Des 2026, 10.15', { svg: (x, y) => btn(x, y - 20, 126, 'Pulihkan', 'secondary', 'rotate-cw') }],
+  ], { rh: 66 }) +
+  T(264, 682, 'Mencabut akses tidak menghapus kelas, tugas, atau nilai dosen. Dosen yang dicabut tidak bisa membuka halaman dosen sampai aksesnya dipulihkan.', { s: 13, c: C.muted }) +
+  G('dialog/cabut akses', panel(760, 730, 520, 178) + T(784, 772, 'Cabut akses Dr. Hendra?', { s: 18, w: 700 }) + T(784, 802, 'Kelas, tugas, dan nilai yang sudah ada tetap tersimpan.', { s: 14, c: C.muted }) + btn(936, 846, 100, 'Batal', 'secondary') + btn(1048, 846, 136, 'Cabut akses', 'danger')));
 
 const auditAdmin = svg(1440, 940, 'Audit soal superadmin', sideAdmin('Audit soal') + titleAdmin(264, 86, 'Audit Soal', 'Tinjau soal dari semua dosen. Tarik soal bermasalah tanpa menghapus riwayat kiriman.') +
   field(264, 150, 360, 'Cari soal', 'Judul, tugas, kelas, atau dosen', { icon: 'search', ph: true }) + field(640, 150, 220, 'Status', 'Semua status', { icon: 'chevron-down' }) +
@@ -430,7 +442,7 @@ const pages = {
   '00-fondasi': fondasi, '01-komponen': komponen, '02-ikon': ikon, '03-gambar-dan-logo': aset,
   '10-masuk': login, '10a-daftar-mahasiswa': daftar(false), '10b-daftar-dosen': daftar(true), '11-dashboard-mahasiswa': dashMhs(false), '11b-dashboard-mahasiswa-week-terbuka': dashMhs(true), '12-soal': soal, '12b-soal-sudah-dinilai': soalDinilai, '14-riwayat-percobaan': riwayat, '15-scoreboard': scoreboard,
   '20-dashboard-dosen': dashDosen, '21-kelas-anggota': kelas, '22-tugas-pilih-kelas': tugasKelas, '22b-tugas-satu-kelas': tugasDaftar, '22c-form-tugas': tugas, '23-editor-soal': editor, '24-dataset': dataset, '25-rekap-nilai': rekap, '26-detail-kiriman': detail,
-  '30-dashboard-superadmin': dashAdmin, '31-persetujuan-dosen': persetujuanAdmin, '32-kelas-superadmin': kelasAdmin, '33-kelas-detail-superadmin': kelasDetailAdmin, '34-audit-soal-superadmin': auditAdmin,
+  '30-dashboard-superadmin': dashAdmin, '31-persetujuan-dosen': persetujuanAdmin, '32-kelas-superadmin': kelasAdmin, '33-kelas-detail-superadmin': kelasDetailAdmin, '34-audit-soal-superadmin': auditAdmin, '35-kelola-dosen-superadmin': kelolaDosenAdmin,
 };
 const tulis = (f, s) => writeFileSync(new URL(f, import.meta.url), s);
 for (const d of ['halaman', 'ikon', 'gambar']) mkdirSync(new URL(d, import.meta.url), { recursive: true });

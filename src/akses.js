@@ -4,6 +4,7 @@ export function jenisAkses(role) {
   if (role === 'admin') return 'dosen'
   if (role === 'student') return 'mahasiswa'
   if (role === 'pending') return 'menunggu'
+  if (role === 'dicabut') return 'dicabut'
   return 'ditolak'
 }
 

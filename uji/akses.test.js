@@ -7,6 +7,7 @@ test('akses hanya diberikan kepada role yang dikenal', () => {
   assert.equal(jenisAkses('admin'), 'dosen')
   assert.equal(jenisAkses('superadmin'), 'superadmin')
   assert.equal(jenisAkses('pending'), 'menunggu')
+  assert.equal(jenisAkses('dicabut'), 'dicabut')
   for (const role of [undefined, null, '', 'lecturer', 'unknown']) {
     assert.equal(jenisAkses(role), 'ditolak')
   }

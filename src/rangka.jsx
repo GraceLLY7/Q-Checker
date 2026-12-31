@@ -1,6 +1,6 @@
 import { createContext, useContext } from 'react'
 import { Link, NavLink, Outlet } from 'react-router'
-import { ClipboardList, Database, FileSearch, LayoutDashboard, LogOut, School, Table2, User, UserCheck, Users } from 'lucide-react'
+import { ClipboardList, Database, FileSearch, LayoutDashboard, LogOut, Presentation, School, Table2, User, UserCheck, Users } from 'lucide-react'
 import logo from './gambar/logo.svg'
 import { sb } from './supabase'
 
@@ -30,7 +30,7 @@ export function Atas({ jejak, kanan, penuh, children }) {
 }
 
 export const MENU = [['/', 'Beranda', LayoutDashboard], ['/kelas', 'Kelas', Users], ['/tugas', 'Tugas', ClipboardList], ['/dataset', 'Dataset', Database], ['/rekap', 'Rekap nilai', Table2]]
-export const MENU_SUPERADMIN = [['/superadmin', 'Beranda', LayoutDashboard], ['/superadmin/persetujuan', 'Persetujuan dosen', UserCheck], ['/superadmin/kelas', 'Kelas & mahasiswa', School], ['/superadmin/soal', 'Audit soal', FileSearch]]
+export const MENU_SUPERADMIN = [['/superadmin', 'Beranda', LayoutDashboard], ['/superadmin/persetujuan', 'Persetujuan dosen', UserCheck], ['/superadmin/dosen', 'Kelola dosen', Presentation], ['/superadmin/kelas', 'Kelas & mahasiswa', School], ['/superadmin/soal', 'Audit soal', FileSearch]]
 export const Samping = ({ menu = MENU }) => (
   <div className="dosen">
     <aside><Merek /><nav>{menu.map(([ke, t, Ikon]) => <NavLink key={ke} to={ke} end={ke === '/' || ke === '/superadmin'}><Ikon size={18} />{t}</NavLink>)}</nav><Pengguna /></aside>

@@ -32,6 +32,7 @@ import BerandaSuperadmin from './halaman/superadmin/Beranda'
 import Persetujuan from './halaman/superadmin/Persetujuan'
 import { DaftarKelas as DaftarKelasSuperadmin, Kelas as KelasSuperadmin } from './halaman/superadmin/Kelas'
 import AuditSoal from './halaman/superadmin/AuditSoal'
+import KelolaDosen from './halaman/superadmin/Dosen'
 
 function Aplikasi() {
   const [sesi, setSesi] = useState(), [profil, setProfil] = useState(), [galat, setGalat] = useState()
@@ -71,6 +72,10 @@ function Aplikasi() {
     <Pesan jenis="mendekati">Pendaftaran dosen Anda menunggu persetujuan administrator.</Pesan>
     <button className="tombol" onClick={() => sb.auth.signOut()}>Keluar</button>
   </main>
+  if (akses === 'dicabut') return <main className="tengah">
+    <Pesan>Akses dosen Anda telah dicabut oleh administrator. Hubungi administrator bila Anda merasa ini keliru.</Pesan>
+    <button className="tombol" onClick={() => sb.auth.signOut()}>Keluar</button>
+  </main>
   return (
     <Akun.Provider value={{ profil }}>
       <Routes>
@@ -94,6 +99,7 @@ function Aplikasi() {
             <Route index element={<Navigate to="/superadmin" replace />} />
             <Route path="/superadmin" element={<BerandaSuperadmin />} />
             <Route path="/superadmin/persetujuan" element={<Persetujuan />} />
+            <Route path="/superadmin/dosen" element={<KelolaDosen />} />
             <Route path="/superadmin/kelas" element={<DaftarKelasSuperadmin />} />
             <Route path="/superadmin/kelas/:id" element={<KelasSuperadmin />} />
             <Route path="/superadmin/soal" element={<AuditSoal />} />

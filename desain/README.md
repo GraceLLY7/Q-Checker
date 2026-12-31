@@ -6,7 +6,7 @@ Acuan utama tim: https://www.figma.com/design/zQ2TbJOFlZ2UbGO99yBaBv
 
 - **Acuan**: fondasi, komponen, ikon, gambar dan logo, serta pustaka komponen asli.
 - **Layar mahasiswa** dan **Layar dosen**: semua layar, memakai instance dari pustaka komponen.
-- **UI Superadmin**: bingkai `30-dashboard-superadmin` sampai `34-audit-soal-superadmin` berada di halaman **Acuan**, di bawah semua aset acuan. Salinan lokalnya tersedia di `Q-Checker-UI-UX.fig`.
+- **UI Superadmin**: bingkai `30-dashboard-superadmin` sampai `35-kelola-dosen-superadmin` berada di halaman **Acuan**, di bawah semua aset acuan. Salinan lokalnya tersedia di `Q-Checker-UI-UX.fig`.
 
 Ubah komponen di bingkai `Pustaka komponen` dan `Pustaka ikon`; semua layar ikut berubah.
 Folder ini hanya cadangan. Perubahan di Figma tidak kembali ke sini.
@@ -20,7 +20,7 @@ Folder ini hanya cadangan. Perubahan di Figma tidak kembali ke sini.
 | 10a–10b | Daftar mahasiswa dan daftar dosen | Semua |
 | 11-15 | Dashboard, Soal, Riwayat, Scoreboard | Mahasiswa |
 | 20-26 | Dashboard, Kelas, Tugas (pilih kelas, satu kelas, form), Editor soal, Dataset, Rekap, Detail kiriman | Dosen |
-| 30-34 | Dashboard, Persetujuan dosen, Kelas & mahasiswa, Detail kelas, Audit soal | Superadmin |
+| 30-35 | Dashboard, Persetujuan dosen, Kelas & mahasiswa, Detail kelas, Audit soal, Kelola dosen | Superadmin |
 
 ## Aturan untuk semua halaman
 
