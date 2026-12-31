@@ -190,7 +190,18 @@ dialog form > .tautan { justify-self: start; }
 .daftar form > p.daftar-info { margin-top: 0; font-size: 13px; }
 .daftar-tautan { display: flex; flex-wrap: wrap; gap: 6px 14px; justify-content: center; font-size: 14px; }
 .daftar-tautan span { color: var(--muted); }
-.daftar-tautan a { color: var(--primary); font-weight: 600; }
+.daftar-tautan a { color: var(--primary); font-weight: 600; text-decoration: none; }
+.daftar-tautan a:hover { text-decoration: underline; }
+.pilih-peran { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 8px; border: 1px solid var(--line); border-radius: 12px; background: var(--canvas); }
+.opsi-peran { position: relative; display: flex; align-items: center; gap: 10px; min-width: 0; padding: 12px; border: 1px solid transparent; border-radius: 8px; background: var(--surface); cursor: pointer; transition: border-color .15s, background .15s, box-shadow .15s; }
+.opsi-peran:hover { border-color: var(--border); background: var(--primary-soft); }
+.opsi-peran:has(input:checked) { border-color: var(--primary); background: var(--primary-soft); box-shadow: 0 0 0 1px var(--primary); }
+.opsi-peran:has(input:focus-visible) { outline: 2px solid var(--primary); outline-offset: 2px; }
+.opsi-peran input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.ikon-peran { display: grid; place-items: center; flex: none; width: 36px; height: 36px; border-radius: 8px; background: var(--primary-soft); color: var(--primary); }
+.opsi-peran:has(input:checked) .ikon-peran { background: var(--primary); color: var(--surface); }
+.opsi-peran b { display: block; font-size: 14px; }
+.opsi-peran small { display: block; margin-top: 1px; color: var(--muted); font-size: 12px; line-height: 1.35; }
 .sempit { width: min(440px, 100%); }
 
 /* Dashboard dan scoreboard */
@@ -264,4 +275,7 @@ dialog form > .tautan { justify-self: start; }
 @media (max-width: 600px) {
   .dua, .tiga, .dua.lebar-kiri, .belah, .ringkas, .pilihan-cara { grid-template-columns: minmax(0, 1fr); }
   .belah > div + div { border: 0; }
+}
+@media (max-width: 460px) {
+  .pilih-peran { grid-template-columns: minmax(0, 1fr); }
 }

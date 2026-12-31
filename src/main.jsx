@@ -47,13 +47,14 @@ function Aplikasi() {
 
   if (sesi === undefined) return null
   if (!sesi) return <Routes>
+    <Route path="/daftar" element={<Daftar />} />
     <Route path="/daftar/:peran" element={<Daftar />} />
     <Route path="/masuk" element={<Masuk />} />
     <Route path="*" element={<Navigate to="/masuk" replace />} />
   </Routes>
   if (galat) return <main className="tengah"><Pesan>{galat}</Pesan><button className="tombol" onClick={() => sb.auth.signOut({ scope: 'local' })}>Keluar</button></main>
   if (profil?.id !== uid) return null
-  if (lokasi.pathname.startsWith('/daftar/')) return <main className="tengah">
+  if (lokasi.pathname === '/daftar' || lokasi.pathname.startsWith('/daftar/')) return <main className="tengah">
     <Pesan jenis="mendekati">Anda sudah masuk. Keluar terlebih dahulu untuk mendaftarkan akun lain.</Pesan>
     <button className="tombol" onClick={() => sb.auth.signOut()}>Keluar untuk mendaftar</button>
   </main>

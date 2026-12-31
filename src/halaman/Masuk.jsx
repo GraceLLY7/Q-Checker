@@ -45,8 +45,7 @@ export default function Masuk() {
           <button className="tombol utama" disabled={sibuk}>{sibuk ? 'Memproses…' : lupa ? 'Kirim tautan' : 'Masuk'}</button>
           {lupa && <button type="button" className="tautan" onClick={gantiMode}>Kembali ke halaman masuk</button>}
           {!lupa && <div className="daftar-tautan"><span>Belum punya akun?</span>
-            <Link to="/daftar/mahasiswa">Daftar mahasiswa</Link>
-            <Link to="/daftar/dosen">Daftar dosen</Link>
+            <Link to="/daftar">Daftar</Link>
           </div>}
         </form>
       </main>
