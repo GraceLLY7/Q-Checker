@@ -1,5 +1,6 @@
 // Hanya role yang dikenal boleh membuka halaman aplikasi.
 export function jenisAkses(role) {
+  if (role === 'superadmin') return 'superadmin'
   if (role === 'admin') return 'dosen'
   if (role === 'student') return 'mahasiswa'
   if (role === 'pending') return 'menunggu'

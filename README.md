@@ -5,9 +5,17 @@ Dibuat dengan React, Vite, dan Supabase.
 
 ## Pemasangan pertama
 
-1. **Pasang database.** Di Supabase SQL Editor jalankan berurutan `0001_awal.sql`, `0002_pendaftaran_mandiri.sql`, `0003_pengajuan_dosen.sql`, dan `0004_perbaikan_nilai.sql` dari `supabase/migrations`. Jika sudah menjalankan migrasi sebelumnya, jalankan hanya yang belum dijalankan.
+1. **Pasang database.** Di Supabase SQL Editor jalankan berurutan `0001_awal.sql`, `0002_pendaftaran_mandiri.sql`, `0003_pengajuan_dosen.sql`, `0004_perbaikan_nilai.sql`, dan `0005_superadmin.sql` dari `supabase/migrations`. Jika sudah menjalankan migrasi sebelumnya, jalankan hanya yang belum dijalankan.
 2. **Aktifkan pendaftaran.** Di Authentication > Sign In / Providers aktifkan Allow new users to sign up dan Email. Aktifkan konfirmasi email. Atur Site URL ke `http://localhost:5173` dan Redirect URLs ke `http://localhost:5173/masuk` serta `http://localhost:5173/password`. Sesuaikan alamat saat hosting.
-3. **Setujui dosen.** Dosen mendaftar di halaman Daftar dosen. Periksa identitas dan email yang sudah dikonfirmasi di Authentication > Users. Administrator database dapat menyetujui akun yang telah diverifikasi dengan SQL berikut, setelah mengganti email.
+3. **Siapkan superadmin.** Buat akun pertama melalui Authentication > Users, lalu jadikan administrator global melalui SQL Editor:
+
+   ```sql
+   update public.profiles
+   set role = 'superadmin'
+   where lower(email) = lower('admin@email.com');
+   ```
+
+   Superadmin membuka menu **Persetujuan dosen** untuk menyetujui pengajuan dosen yang emailnya sudah terkonfirmasi. Untuk bootstrapping atau bila perlu, persetujuan juga masih dapat dilakukan lewat SQL berikut setelah mengganti email:
 
    ```sql
    update public.profiles p
@@ -46,7 +54,7 @@ Dosen mengatur Kelas > Dataset > Tugas > Publikasikan > Rekap nilai.
 
 | Folder | Isi |
 |---|---|
-| `src/halaman/mahasiswa`, `src/halaman/dosen` | Satu berkas per halaman |
+| `src/halaman/mahasiswa`, `src/halaman/dosen`, `src/halaman/superadmin` | Satu berkas per halaman |
 | `src/komponen.jsx`, `src/gaya.css`, `src/tokens.css` | Komponen, gaya, dan warna bersama |
 | `src/supabase.js` | Semua panggilan ke Supabase lewat sini |
 | `supabase/migrations` | Tabel, hak akses, dan penilaian. Buat migrasi baru untuk perubahan berikutnya, jangan ubah yang sudah dijalankan |

@@ -203,6 +203,15 @@ dialog form > .tautan { justify-self: start; }
 .opsi-peran b { display: block; font-size: 14px; }
 .opsi-peran small { display: block; margin-top: 1px; color: var(--muted); font-size: 12px; line-height: 1.35; }
 .sempit { width: min(440px, 100%); }
+.label-peran { margin: 0 0 4px; color: var(--primary); font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+.statistik { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; }
+.kartu-stat { display: grid; align-content: start; gap: 6px; min-width: 0; padding: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+a.kartu-stat { transition: border-color .15s, background .15s; }
+a.kartu-stat:hover { border-color: var(--primary); background: var(--primary-soft); text-decoration: none; }
+.atas-kartu { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; min-height: 36px; color: var(--muted); font-size: 13px; font-weight: 600; line-height: 1.35; }
+.ikon-stat { display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 8px; background: var(--primary-soft); color: var(--primary); }
+.kartu-stat strong { font-size: 28px; line-height: 1.15; font-weight: 700; }
+.kartu-stat small { color: var(--muted); font-size: 12px; line-height: 1.35; }
 
 /* Dashboard dan scoreboard */
 .pilih { display: flex; flex-wrap: wrap; gap: 16px; }

@@ -24,7 +24,7 @@ export async function mulai(port) {
     create role authenticator login password 'lokal' noinherit; grant anon, authenticated, service_role to authenticator;
     alter role authenticated set statement_timeout = '8s';
     create schema auth; grant usage on schema auth to postgres, anon, authenticated, service_role;
-    create table auth.users (id uuid primary key default gen_random_uuid(), email text unique, raw_user_meta_data jsonb default '{}', sandi text);
+    create table auth.users (id uuid primary key default gen_random_uuid(), email text unique, raw_user_meta_data jsonb default '{}', sandi text, email_confirmed_at timestamptz, created_at timestamptz not null default now());
     grant all on auth.users to postgres;
     create function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;
     grant usage on schema public to anon, authenticated, service_role;
@@ -67,8 +67,8 @@ export async function mulai(port) {
     return b.h
   }
   async function akun(email, nama, nim = null, peran = 'student', sandi = null) {
-    const { rows: [u] } = await postgres.query('insert into auth.users (email, raw_user_meta_data, sandi) values ($1, $2, $3) returning id', [email, { full_name: nama, nim }, sandi])
-    if (peran === 'admin') await postgres.query(`update public.profiles set role = 'admin' where id = $1`, [u.id])
+    const { rows: [u] } = await postgres.query('insert into auth.users (email, raw_user_meta_data, sandi, email_confirmed_at) values ($1, $2, $3, now()) returning id', [email, { full_name: nama, nim }, sandi])
+    if (peran !== 'student') await postgres.query('update public.profiles set role = $1 where id = $2', [peran, u.id])
     return u.id
   }
   return { postgres, sebagai, rpc, akun, berhenti }

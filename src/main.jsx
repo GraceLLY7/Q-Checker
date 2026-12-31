@@ -9,7 +9,7 @@ import '@fontsource/jetbrains-mono/400.css'
 import '@fontsource/jetbrains-mono/700.css'
 import './tokens.css'
 import './gaya.css'
-import { Akun, Samping } from './rangka'
+import { Akun, MENU_SUPERADMIN, Samping } from './rangka'
 import { hasil, sb, siap } from './supabase'
 import { Pesan } from './komponen'
 import { jenisAkses } from './akses'
@@ -28,6 +28,10 @@ import EditorSoal from './halaman/dosen/EditorSoal'
 import Dataset from './halaman/dosen/Dataset'
 import Rekap from './halaman/dosen/Rekap'
 import DetailKiriman from './halaman/dosen/DetailKiriman'
+import BerandaSuperadmin from './halaman/superadmin/Beranda'
+import Persetujuan from './halaman/superadmin/Persetujuan'
+import { DaftarKelas as DaftarKelasSuperadmin, Kelas as KelasSuperadmin } from './halaman/superadmin/Kelas'
+import AuditSoal from './halaman/superadmin/AuditSoal'
 
 function Aplikasi() {
   const [sesi, setSesi] = useState(), [profil, setProfil] = useState(), [galat, setGalat] = useState()
@@ -84,6 +88,15 @@ function Aplikasi() {
             <Route path="/dataset" element={<Dataset />} />
             <Route path="/rekap" element={<Rekap />} />
             <Route path="/rekap/kiriman/:id" element={<DetailKiriman />} />
+          </Route>
+        ) : akses === 'superadmin' ? (
+          <Route element={<Samping menu={MENU_SUPERADMIN} />}>
+            <Route index element={<Navigate to="/superadmin" replace />} />
+            <Route path="/superadmin" element={<BerandaSuperadmin />} />
+            <Route path="/superadmin/persetujuan" element={<Persetujuan />} />
+            <Route path="/superadmin/kelas" element={<DaftarKelasSuperadmin />} />
+            <Route path="/superadmin/kelas/:id" element={<KelasSuperadmin />} />
+            <Route path="/superadmin/soal" element={<AuditSoal />} />
           </Route>
         ) : (
           <>

@@ -5,6 +5,7 @@ import { jenisAkses, pendaftaranTersamarkan } from '../src/akses.js'
 test('akses hanya diberikan kepada role yang dikenal', () => {
   assert.equal(jenisAkses('student'), 'mahasiswa')
   assert.equal(jenisAkses('admin'), 'dosen')
+  assert.equal(jenisAkses('superadmin'), 'superadmin')
   assert.equal(jenisAkses('pending'), 'menunggu')
   for (const role of [undefined, null, '', 'lecturer', 'unknown']) {
     assert.equal(jenisAkses(role), 'ditolak')

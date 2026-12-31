@@ -52,6 +52,11 @@ const ICON = {
   lock: rc(3, 11, 18, 11, 2) + p('M7 11V7a5 5 0 0 1 10 0v4'),
   trophy: p('M6 9H4.5a2.5 2.5 0 0 1 0-5H6', 'M18 9h1.5a2.5 2.5 0 0 0 0-5H18', 'M4 22h16', 'M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22', 'M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22', 'M18 2H6v7a6 6 0 0 0 12 0V2Z'),
   mail: rc(2, 4, 20, 16, 2) + p('m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7'),
+  'user-check': p('m16 11 2 2 4-4', 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2') + circle(9, 7, 4),
+  school: p('M14 21v-3a2 2 0 0 0-4 0v3', 'M18 4.933V21', 'm4 6 7.106-3.79a2 2 0 0 1 1.788 0L20 6', 'm6 11-3.52 2.147a1 1 0 0 0-.48.854V19a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a1 1 0 0 0-.48-.853L18 11', 'M6 4.933V21') + circle(12, 9, 2),
+  'file-search': p('M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z', 'M14 2v5a1 1 0 0 0 1 1h5', 'M13.3 16.3 15 18') + circle(11.5, 14.5, 2.5),
+  archive: rc(2, 3, 20, 5, 1) + p('M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8', 'M10 12h4'),
+  'archive-restore': p('M12 13v8', 'M20 8v11a2 2 0 0 1-2 2h-2', 'M4 8v11a2 2 0 0 0 2 2h2', 'm9 16 3-3 3 3') + rc(2, 3, 20, 5, 1),
 };
 const STATUS = { benar: ['Benar', 'circle-check'], mendekati: ['Mendekati', 'contrast'], salah: ['Salah', 'circle-x'], error: ['Error', 'ban'] };
 
@@ -131,11 +136,13 @@ const panel = (x, y, w, h) => R(x, y, w, h, C.surface, 8, C.line);
 
 const topbar = (crumb, right = '') => G('bilah atas', R(0, 0, 1440, 60) + L(0, 60, 1440, 60) + logo(24, 14) + T(68, 36, 'Q-Checker', { s: 16, w: 700 }) +
   (crumb ? L(168, 18, 168, 42) + T(188, 36, crumb, { c: C.muted }) : '') + right + I('user', 1268, 21, 18, C.muted) + T(1294, 36, 'Rani Putri') + I('log-out', 1392, 21, 18, C.muted));
-const side = active => G('menu samping', R(0, 0, 224, 900, C.primaryDark) + logo(20, 20) + T(62, 42, 'Q-Checker', { w: 700, s: 15, c: '#FFFFFF' }) +
-  [['Beranda', 'layout-dashboard'], ['Kelas', 'users'], ['Tugas', 'clipboard-list'], ['Dataset', 'database'], ['Rekap nilai', 'table']].map(([l, ic], i) => {
+const menuSamping = (active, items, nama) => G('menu samping', R(0, 0, 224, 900, C.primaryDark) + logo(20, 20) + T(62, 42, 'Q-Checker', { w: 700, s: 15, c: '#FFFFFF' }) +
+  items.map(([l, ic], i) => {
     const y = 88 + i * 46, on = l === active, c = on ? '#FFFFFF' : C.navText;
     return G('menu/' + l, (on ? R(12, y, 200, 40, C.navActive, 6) : '') + I(ic, 24, y + 11, 18, c) + T(54, y + 25, l, { w: on ? 700 : 500, c }));
-  }).join('') + I('user', 24, 850, 18, C.navText) + T(54, 864, 'Dr. Hendra', { c: '#FFFFFF' }) + I('log-out', 182, 850, 18, C.navText));
+  }).join('') + I('user', 24, 850, 18, C.navText) + T(54, 864, nama, { c: '#FFFFFF' }) + I('log-out', 182, 850, 18, C.navText));
+const side = active => menuSamping(active, [['Beranda', 'layout-dashboard'], ['Kelas', 'users'], ['Tugas', 'clipboard-list'], ['Dataset', 'database'], ['Rekap nilai', 'table']], 'Dr. Hendra');
+const sideAdmin = active => menuSamping(active, [['Beranda', 'layout-dashboard'], ['Persetujuan dosen', 'user-check'], ['Kelas & mahasiswa', 'school'], ['Audit soal', 'file-search']], 'Gabriel Siregar');
 
 /* ---------- Data contoh (fiktif) ---------- */
 const KUNCI = [['Ani', '120000'], ['Budi', '75000'], ['Citra', '210000'], ['Dewi', '0'], ['Eko', '54000']];
@@ -310,6 +317,71 @@ const detail = svg(1440, 900, 'Detail kiriman', side('Rekap nilai') + title(264,
   I('triangle-alert', 264, 738, 18, C.mendekati) + T(290, 752, 'Hasil 4 baris, diharapkan 5 baris. Baris Dewi tidak ada.') +
   G('ubah nilai', panel(1016, 264, 384, 388) + T(1040, 304, 'Ubah nilai', { s: 18, w: 700 }) + T(1040, 332, 'Skor sistem (84) tetap tersimpan.', { c: C.muted }) + field(1040, 374, 336, 'Nilai baru', '90') + field(1040, 458, 336, 'Catatan', ['Logika sudah benar, hanya kurang', 'LEFT JOIN.'], { h: 92 }) + btn(1040, 588, 336, 'Simpan nilai')));
 
+/* ---------- Halaman superadmin ---------- */
+const labelPeran = (x, y) => T(x, y, 'ADMINISTRATOR', { s: 12, w: 700, c: C.primary });
+const titleAdmin = (x, y, t, sub) => labelPeran(x, y - 28) + T(x, y, t, { s: 28, w: 700 }) + (sub ? T(x, y + 27, sub, { s: 15, c: C.muted }) : '');
+const duaBaris = (a, b) => ({ svg: (x, y) => T(x, y - 2, a, { w: 600 }) + T(x, y + 15, b, { s: 13, c: C.muted }) });
+const aksiLink = (label) => ({ svg: (x, y) => T(x, y + 5, label, { w: 600, c: C.primary }) + I('chevron-right', x + label.length * 7.4 + 4, y - 9, 18, C.primary) });
+const badgeEmail = (on) => ({ svg: (x, y) => pil(x, y - 13, on ? 'Terkonfirmasi' : 'Belum', on ? 'circle-check' : 'clock', on ? C.benar : C.error, on ? C.benarSoft : C.errorSoft) });
+const kartuStat = (x, y, label, ic, nilai, catatan) => G('statistik/' + [].concat(label).join(' '),
+  panel(x, y, 176, 132) + [].concat(label).map((l, i) => T(x + 16, y + 24 + i * 16, l, { s: 13, w: 600, c: C.muted })).join('') + R(x + 126, y + 14, 34, 34, C.primarySoft, 8) + I(ic, x + 134, y + 22, 18, C.primary) +
+  T(x + 16, y + 86, nilai, { s: 28, w: 700 }) + T(x + 16, y + 108, catatan, { s: 12, c: C.muted }));
+
+const dashAdmin = svg(1440, 900, 'Dashboard superadmin', sideAdmin('Beranda') + titleAdmin(264, 86, 'Beranda', 'Pantau dosen, mahasiswa, kelas, dan kualitas soal dari satu tempat.') +
+  btn(1176, 62, 224, 'Persetujuan dosen', 'primary', 'user-check') +
+  [['Dosen', 'user', '4', 'Akun dosen aktif'], ['Mahasiswa', 'users', '42', 'Akun mahasiswa terdaftar'], [['Menunggu', 'persetujuan'], 'user-check', '2', 'Pengajuan dosen baru'], ['Kelas', 'school', '3', 'Kelas aktif semua dosen'], ['Tugas', 'clipboard-list', '8', 'Tugas yang dibuat dosen'], ['Soal aktif', 'file-search', '18', 'Soal yang dapat dikerjakan']]
+    .map(([l, ic, n, c], i) => kartuStat(264 + i * 192, 168, l, ic, n, c)).join('') +
+  T(264, 366, 'Pengajuan dosen terbaru', { s: 18, w: 700 }) + T(1330, 366, 'Lihat semua', { w: 600, c: C.primary, a: 'end' }) +
+  table(264, 386, [['Nama', 250], ['Email', 360], ['Status email', 230], ['Mendaftar', 296]], [
+    ['Rina Kartika', 'rina@email.com', badgeEmail(true), '31 Des 2026, 13.31'],
+    ['Budi Santoso', 'budi@email.com', badgeEmail(false), '31 Des 2026, 12.20'],
+  ], { rh: 60 }) +
+  T(264, 580, 'Gunakan halaman Persetujuan dosen untuk menyetujui pengajuan setelah email terkonfirmasi.', { s: 13, c: C.muted }));
+
+const persetujuanAdmin = svg(1440, 940, 'Persetujuan dosen', sideAdmin('Persetujuan dosen') + titleAdmin(264, 86, 'Persetujuan Dosen', 'Setujui pengajuan dosen setelah email mereka terkonfirmasi.') +
+  table(264, 176, [['Nama', 220], ['Email', 300], ['Status email', 220], ['Mendaftar', 220], ['Tindakan', 176]], [
+    ['Rina Kartika', 'rina@email.com', badgeEmail(true), '31 Des 2026, 13.31', { svg: (x, y) => btn(x, y - 20, 126, 'Setujui', 'primary', 'check') }],
+    ['Budi Santoso', 'budi@email.com', badgeEmail(false), '31 Des 2026, 12.20', { svg: (x, y) => btn(x, y - 20, 126, 'Setujui', 'disabled') }],
+  ], { rh: 64 }) +
+  T(264, 374, 'Setelah disetujui, dosen dapat masuk kembali untuk membuka halaman dosen.', { s: 13, c: C.muted }) +
+  T(264, 398, 'Pengajuan dengan email belum terkonfirmasi tidak dapat disetujui.', { s: 13, c: C.muted }) +
+  G('dialog/setujui', panel(820, 470, 420, 178) + T(844, 512, 'Setujui Rina Kartika?', { s: 18, w: 700 }) + T(844, 542, 'Akun akan mendapat akses dosen setelah disetujui.', { s: 14, c: C.muted }) + btn(996, 588, 100, 'Batal', 'secondary') + btn(1108, 588, 108, 'Setujui', 'primary')));
+
+const kelasAdmin = svg(1440, 900, 'Kelas dan mahasiswa superadmin', sideAdmin('Kelas & mahasiswa') + titleAdmin(264, 86, 'Kelas & Mahasiswa', 'Lihat semua kelas dan atur mahasiswa yang mengikuti kelas tiap dosen.') +
+  field(264, 150, 360, 'Cari kelas atau dosen', 'Nama kelas atau dosen', { icon: 'search', ph: true }) +
+  table(264, 228, [['Kelas', 270], ['Dosen', 300], ['Mahasiswa', 150, 'r'], ['Tugas', 130, 'r'], ['Tindakan', 286]], [
+    ['Basis Data A', duaBaris('Dr. Hendra', 'hendra@email.com'), '24', '3', aksiLink('Kelola mahasiswa')],
+    ['Pemrograman Web', duaBaris('Dr. Sinta', 'sinta@email.com'), '18', '2', aksiLink('Kelola mahasiswa')],
+    ['Struktur Data', duaBaris('Dr. Hendra', 'hendra@email.com'), '12', '1', aksiLink('Kelola mahasiswa')],
+  ], { rh: 64 }) +
+  T(264, 466, 'Menampilkan 3 dari 3 kelas.', { s: 13, c: C.muted }));
+
+const kelasDetailAdmin = svg(1440, 900, 'Detail kelas superadmin', sideAdmin('Kelas & mahasiswa') + kembali('Semua kelas') + titleAdmin(264, 86, 'Basis Data A', '24 mahasiswa · Dosen: Dr. Hendra') +
+  btn(1146, 62, 254, 'Tambah mahasiswa', 'primary', 'plus') +
+  table(264, 176, [['Nama', 280], ['NIM', 220], ['Email', 400], ['Tindakan', 236]], [
+    ['Rani Putri', '202400003', 'rani@email.com', A('trash-2')],
+    ['Bagas Pratama', '202400001', 'bagas@email.com', A('trash-2')],
+    ['Maya Anggraini', '202400002', 'maya@email.com', A('trash-2')],
+    ['Sinta Lestari', '202400004', 'sinta@email.com', A('trash-2')],
+  ], { rh: 52 }) +
+  T(264, 430, 'Menampilkan 4 mahasiswa. Perubahan anggota langsung berlaku untuk kelas ini.', { s: 13, c: C.muted }) +
+  G('dialog/tambah mahasiswa', panel(700, 470, 700, 330) + T(724, 512, 'Tambah mahasiswa ke Basis Data A', { s: 18, w: 700 }) +
+    field(724, 540, 652, 'Cari mahasiswa', 'Nama, NIM, atau email', { icon: 'search', ph: true }) +
+    table(724, 620, [['Nama', 190], ['NIM', 120], ['Email', 250], ['Tindakan', 92]], [
+      ['Yoga Saputra', '202400005', 'yoga@email.com', { svg: (x, y) => btn(x, y - 17, 84, 'Tambah', 'primary') }],
+    ], { rh: 52 }) +
+    btn(1216, 748, 108, 'Selesai', 'primary')));
+
+const auditAdmin = svg(1440, 940, 'Audit soal superadmin', sideAdmin('Audit soal') + titleAdmin(264, 86, 'Audit Soal', 'Tinjau soal dari semua dosen. Tarik soal bermasalah tanpa menghapus riwayat kiriman.') +
+  field(264, 150, 360, 'Cari soal', 'Judul, tugas, kelas, atau dosen', { icon: 'search', ph: true }) + field(640, 150, 220, 'Status', 'Semua status', { icon: 'chevron-down' }) +
+  table(264, 228, [['Soal', 310], ['Kelas & dosen', 230], ['Dataset', 140], ['Poin', 74, 'r'], ['Kiriman', 96, 'r'], ['Status', 130], ['Tindakan', 156]], [
+    [duaBaris('Soal A · Pelanggan Bekasi', 'Week 1: JOIN dan agregasi'), duaBaris('Basis Data A', 'Dr. Hendra'), 'Toko sederhana', '30', '36', { svg: (x, y) => pil(x, y - 13, 'Aktif', 'circle-check', C.benar, C.benarSoft) }, { svg: (x, y) => btn(x, y - 20, 112, 'Tarik', 'danger', 'archive') }],
+    [duaBaris('Soal B · Total belanja', 'Week 2: Subquery dan CTE'), duaBaris('Basis Data A', 'Dr. Hendra'), 'Toko sederhana', '40', '28', { svg: (x, y) => pil(x, y - 13, 'Ditarik', 'ban', C.salah, C.salahSoft) }, { svg: (x, y) => btn(x, y - 20, 112, 'Aktifkan', 'secondary', 'archive-restore') }],
+    [duaBaris('Soal C · Pesanan terbesar', 'Week 1: JOIN dan agregasi'), duaBaris('Pemrograman Web', 'Dr. Sinta'), 'Toko sederhana', '30', '14', { svg: (x, y) => pil(x, y - 13, 'Aktif', 'circle-check', C.benar, C.benarSoft) }, { svg: (x, y) => btn(x, y - 20, 112, 'Tarik', 'danger', 'archive') }],
+  ], { rh: 66 }) +
+  T(264, 520, 'Menampilkan 3 dari 18 soal. Soal yang ditarik tidak terlihat mahasiswa, tetapi kiriman dan nilai lama tetap tersimpan.', { s: 13, c: C.muted }) +
+  G('dialog/tarik soal', panel(760, 560, 520, 214) + T(784, 602, 'Tarik soal Soal A?', { s: 18, w: 700 }) + T(784, 638, 'Soal tidak akan muncul untuk mahasiswa. 36 kiriman', { s: 14, c: C.muted }) + T(784, 660, 'dan nilainya tetap tersimpan.', { s: 14, c: C.muted }) + btn(936, 704, 100, 'Batal', 'secondary') + btn(1048, 704, 108, 'Tarik soal', 'danger')));
+
 /* ---------- Papan acuan ---------- */
 const lum = h => { const [r, g, b] = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255).map(v => v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b; };
 const kontras = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + .05) / (y + .05); };
@@ -358,6 +430,7 @@ const pages = {
   '00-fondasi': fondasi, '01-komponen': komponen, '02-ikon': ikon, '03-gambar-dan-logo': aset,
   '10-masuk': login, '10a-daftar-mahasiswa': daftar(false), '10b-daftar-dosen': daftar(true), '11-dashboard-mahasiswa': dashMhs(false), '11b-dashboard-mahasiswa-week-terbuka': dashMhs(true), '12-soal': soal, '12b-soal-sudah-dinilai': soalDinilai, '14-riwayat-percobaan': riwayat, '15-scoreboard': scoreboard,
   '20-dashboard-dosen': dashDosen, '21-kelas-anggota': kelas, '22-tugas-pilih-kelas': tugasKelas, '22b-tugas-satu-kelas': tugasDaftar, '22c-form-tugas': tugas, '23-editor-soal': editor, '24-dataset': dataset, '25-rekap-nilai': rekap, '26-detail-kiriman': detail,
+  '30-dashboard-superadmin': dashAdmin, '31-persetujuan-dosen': persetujuanAdmin, '32-kelas-superadmin': kelasAdmin, '33-kelas-detail-superadmin': kelasDetailAdmin, '34-audit-soal-superadmin': auditAdmin,
 };
 const tulis = (f, s) => writeFileSync(new URL(f, import.meta.url), s);
 for (const d of ['halaman', 'ikon', 'gambar']) mkdirSync(new URL(d, import.meta.url), { recursive: true });
